@@ -1,0 +1,78 @@
+{
+ "particles": 3200,
+ "steps": 600,
+ "speed": [
+  {
+   "name": "Warp, GPU, FP32",
+   "run_ms": 0.024725666638308514,
+   "gradient_ms": 0.049359166684250035
+  },
+  {
+   "name": "Warp, GPU, FP64",
+   "run_ms": 0.046829666631917156,
+   "gradient_ms": 0.19130616662247726
+  },
+  {
+   "name": "Warp, 1 CPU thread, FP64",
+   "run_ms": 0.2962041667584951,
+   "gradient_ms": 1.142337833395383
+  },
+  {
+   "name": "PyTorch, 1 CPU thread, FP64",
+   "run_ms": 5.071332000079565,
+   "gradient_ms": 13.75622600025963
+  },
+  {
+   "name": "PyTorch, 6 CPU threads, FP64",
+   "run_ms": 4.4716779998270795,
+   "gradient_ms": 12.819138000486419
+  }
+ ],
+ "unknowns": {
+  "count": 231,
+  "reverse_s": 0.12380950001534075,
+  "difference_s": 7.3827565999818034,
+  "gap": 1.9582988372919658e-07
+ },
+ "big": {
+  "particles": 12800,
+  "steps": 1200
+ },
+ "memory": [
+  {
+   "segments": 1,
+   "megabytes": 1685.7312,
+   "run_s": 0.05880460003390908,
+   "gradient_s": 0.1566575999604538
+  },
+  {
+   "segments": 2,
+   "megabytes": 844.4016,
+   "run_s": 0.05855600000359118,
+   "gradient_s": 0.18574790004640818
+  },
+  {
+   "segments": 5,
+   "megabytes": 341.0784,
+   "run_s": 0.057565499970223755,
+   "gradient_s": 0.20174809999298304
+  },
+  {
+   "segments": 15,
+   "megabytes": 122.704,
+   "run_s": 0.06011459999717772,
+   "gradient_s": 0.21113779995357618
+  },
+  {
+   "segments": 30,
+   "megabytes": 75.7904,
+   "run_s": 0.06025100004626438,
+   "gradient_s": 0.21452410001074895
+  }
+ ],
+ "machine": {
+  "device": "NVIDIA GeForce GTX 1650 Ti",
+  "warp": "1.20.1",
+  "python": "3.14.0"
+ }
+}
