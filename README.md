@@ -1,5 +1,7 @@
 # DiffMPM-Inverse
 
+[![Tests](https://github.com/YuZhao-CompMech/DiffMPM-Inverse/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/YuZhao-CompMech/DiffMPM-Inverse/actions/workflows/tests.yml)
+
 A differentiable material point method (MPM) that finds elastic properties from motion. Tap a soft
 block, film dots on its edges, and the solver works back to the stiffness inside. Written in Python with
 [NVIDIA Warp](https://github.com/NVIDIA/warp). It runs on CUDA GPUs and on the CPU.
@@ -16,6 +18,7 @@ block, film dots on its edges, and the solver works back to the stiffness inside
 - **Memory:** recomputing the steps in 30 parts cuts the arrays that grow with the number of steps from 1,686 to 76 MB,
   for 37 % more time.
 - **Tests:** 18 tests in 10 to 20 seconds. Nine of them use the GPU if there is one, the others always run on the CPU.
+  GitHub Actions repeats all 18 on Linux without a GPU after every push.
 
 All data are synthetic. [The table below](#where-the-data-come-from) says how they were made for each study.
 
@@ -141,8 +144,9 @@ comes with many unknowns.
 
 ## Use
 
-Python 3.10 or newer. Tested with Warp 1.20.1 and Python 3.14 on Windows 11. The solver, the tests and the examples
-also run without a GPU, but the map study is then much slower. `benchmarks/cost.py` needs a CUDA GPU and PyTorch.
+Python 3.11 or newer. Tested with Warp 1.20.1, on Windows 11 with Python 3.14 and on Linux (CPU only) with Python 3.11
+and 3.14. The solver, the tests and the examples also run without a GPU, but the map study is then much slower.
+`benchmarks/cost.py` needs a CUDA GPU and PyTorch.
 
 ```
 pip install -e .[figures,baseline]
